@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+*.log
+
+# Keep workspace folder structure but ignore generated project media & runtime ledgers
+workspace/*
+!workspace/.gitkeep
+audio_vault/*
+!audio_vault/.gitkeep
+models/*
+!models/.gitkeep
