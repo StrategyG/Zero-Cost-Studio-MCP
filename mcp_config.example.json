@@ -3,12 +3,22 @@
     "zero-cost-studio": {
       "command": "python",
       "args": [
-        "/path/ke/zero-cost-studio-mcp-v2.0/server.py"
+        "/path/ke/zero-cost-studio-mcp-v2.1/server.py"
       ],
       "env": {
-        "STUDIO_WORKSPACE_DIR": "/path/ke/zero-cost-studio-mcp-v2.0/workspace",
+        "STUDIO_WORKSPACE_DIR": "/path/ke/zero-cost-studio-mcp-v2.1/workspace",
         "COMFYUI_URL": "http://127.0.0.1:8188",
         "PIPER_MODEL": "/path/ke/models/id_ID-news_tts-medium.onnx",
+        "MCP_TRANSPORT": "stdio"
+      }
+    },
+    "zero-cost-studio-dot-gateway": {
+      "command": "python",
+      "args": [
+        "/path/ke/zero-cost-studio-mcp-v2.1/server_dot_gateway.py"
+      ],
+      "env": {
+        "STUDIO_WORKSPACE_DIR": "/path/ke/zero-cost-studio-mcp-v2.1/workspace",
         "MCP_TRANSPORT": "stdio"
       }
     }
