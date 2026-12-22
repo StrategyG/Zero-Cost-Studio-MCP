@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "ip_name": "Taman Saku x NARA-7",
+  "audience_rating": "family_safe_all_ages",
+  "visual_style": "high-craft stylized 3D CGI animation, tactile miniature garden world, expressive non-verbal physical comedy, soft subsurface scattering, clean readable silhouettes",
+  "lighting": "golden morning sunlight filtering through giant green leaves, sparkling dewdrop highlights, warm bounce light",
+  "camera_lens": "50mm macro miniature lens, shallow creamy depth of field, stable gimbal motion",
+  "color_palette": "lush emerald leaf green, warm morning amber, crystal dew cyan, terracotta earth, crisp ivory highlights",
+  "brand_hex": {
+    "primary_bg": "#0F172A",
+    "accent": "#059669",
+    "text": "#F8FAFC",
+    "cta_bg": "#FACC15",
+    "cta_text": "#0F172A"
+  },
+  "character_lock": {
+    "Bilo": "chubby cheerful tiny garden creature, round expressive eyes, emerald-leaf cap",
+    "Zipp": "slim fast tiny garden creature, bright amber scarf, oversized curious goggles",
+    "Puki": "fluffy round gentle tiny creature, soft cream fur, tiny backpack",
+    "Noko": "calm sturdy tiny guardian creature, moss-textured vest",
+    "NARA-7": "sleek friendly matte-white miniature host robot, glowing cyan visor eyes"
+  },
+  "framing_rule": "strict center-safe framing within middle third (608px corridor of 1920x1080) with generous headroom",
+  "negative_constraints": "no burned-in text, no subtitles, no watermarks, no scary elements, no morphing faces"
+}

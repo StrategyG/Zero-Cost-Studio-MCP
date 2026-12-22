@@ -1,0 +1,322 @@
+{
+  "schema_version": "2.0",
+  "project_id": "PRJ_001",
+  "project_title": "Taman Saku — Misi Embun Pagi",
+  "mode": "cross_format",
+  "commercial_use": true,
+  "family_safe": true,
+  "style_bible_ref": "style_bible.json",
+  "quota_policy": {
+    "strategy": "80_20_zero_cost",
+    "daily_flow_budget": 50,
+    "reserve_reroll_credits": 20,
+    "allow_comfyui_overflow": true,
+    "high_impact_roles": [
+      "hook_contrast",
+      "hook_climax_first",
+      "hero_climax"
+    ]
+  },
+  "framing_lock": {
+    "master_canvas": "1920x1080",
+    "recommended_still_width_for_9_16_crop": 2560,
+    "center_safe_corridor_px": 608
+  },
+  "normalization": {
+    "video_codec": "libx264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "audio_sample_rate": 48000,
+    "faststart": true,
+    "target_lufs": -14.0,
+    "lufs_tolerance": 1.5,
+    "max_true_peak_dbtp": -1.0,
+    "music_duck_db": -20.0,
+    "fade_ms": 30,
+    "bgm_vault_file": "",
+    "safe_zone_9_16": {
+      "top_px": 180,
+      "bottom_px": 320,
+      "right_px": 160,
+      "left_px": 60,
+      "profile": "vertical_9_16_tiktok_reels_shorts"
+    }
+  },
+  "blocks": {
+    "H1": {
+      "block_id": "H1",
+      "role": "hook_contrast",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_video",
+      "asset_type": "video",
+      "source_tag": "google_flow",
+      "action_prompt": "Macro shot centered on a giant shimmering morning dewdrop wobbling above Bilo and Zipp who look up with wide comedic eyes; single smooth push-in.",
+      "vo_text": "Satu tetes embun raksasa ini bikin seisi Taman Saku panik!",
+      "expected_raw_file": "01_raw_assets/H1_hook_contrast.mp4",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "H2": {
+      "block_id": "H2",
+      "role": "hook_question",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_image_plus_ffmpeg_motion",
+      "asset_type": "image",
+      "motion_preset": "zoom_in_fast",
+      "source_tag": "google_flow_image",
+      "action_prompt": "NARA-7 miniature white robot standing center-frame pointing upward curiously with smiling cyan visor eyes.",
+      "vo_text": "Gimana jadinya kalau empat sahabat mungil harus tangkap embun raksasa?",
+      "expected_raw_file": "01_raw_assets/H2_hook_question.png",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "H3": {
+      "block_id": "H3",
+      "role": "hook_climax_first",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_video",
+      "asset_type": "video",
+      "source_tag": "google_flow",
+      "action_prompt": "Slow-motion bounce centered in frame as the giant glowing dewdrop lands safely on a green leaf trampoline held by Noko and Puki.",
+      "vo_text": "Lihat trik daun melenting ini—berhasil mulus tanpa pecah!",
+      "expected_raw_file": "01_raw_assets/H3_hook_climax.mp4",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "BODY_01": {
+      "block_id": "BODY_01",
+      "role": "setup_world",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_image_plus_ffmpeg_motion",
+      "asset_type": "image",
+      "motion_preset": "zoom_in_slow",
+      "source_tag": "google_flow_image",
+      "action_prompt": "Warm morning overview centered on Bilo, Zipp, Puki, and Noko gathered around a dry tiny flower bud.",
+      "vo_text": "Pagi ini kuncup bunga terkecil di Taman Saku butuh setetes embun segar.",
+      "expected_raw_file": "01_raw_assets/BODY_01_setup_world.png",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "BODY_02": {
+      "block_id": "BODY_02",
+      "role": "rising_conflict",
+      "timing_mode": "beat_sfx_driven",
+      "bpm": 120.0,
+      "beats": 8,
+      "duration_sec": 4.0,
+      "engine_route": "google_flow_image_plus_ffmpeg_motion",
+      "asset_type": "image",
+      "motion_preset": "pan_slow",
+      "source_tag": "google_flow_image",
+      "action_prompt": "Comedic vertical tension centered in frame: Zipp climbing a bendy blade of grass while Bilo slips onto a soft mushroom below.",
+      "vo_text": "",
+      "expected_raw_file": "01_raw_assets/BODY_02_rising_conflict.png",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "BODY_03": {
+      "block_id": "BODY_03",
+      "role": "hero_climax",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_video",
+      "asset_type": "video",
+      "source_tag": "google_flow",
+      "action_prompt": "Single clear action centered in frame: Bilo, Zipp, Puki, and Noko tilt a wide leaf slide so the crystal dewdrop rolls into the tiny flower bud.",
+      "vo_text": "Keempat sahabat kompak membentuk seluncuran daun—embun meluncur tepat sasaran!",
+      "expected_raw_file": "01_raw_assets/BODY_03_hero_climax.mp4",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "BODY_04": {
+      "block_id": "BODY_04",
+      "role": "resolution_laugh",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_image_plus_ffmpeg_motion",
+      "asset_type": "image",
+      "motion_preset": "zoom_in_slow",
+      "source_tag": "google_flow_image",
+      "action_prompt": "Centered joyful scene: the miniature flower blooms brightly while Bilo, Zipp, Puki, and Noko cheer together.",
+      "vo_text": "Bunganya langsung mekar cerah, dan seluruh taman ikut bersorak gembira.",
+      "expected_raw_file": "01_raw_assets/BODY_04_resolution_laugh.png",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "OUTRO_FILM": {
+      "block_id": "OUTRO_FILM",
+      "role": "ending_narrative",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_image_plus_ffmpeg_motion",
+      "asset_type": "image",
+      "motion_preset": "zoom_out_slow",
+      "source_tag": "google_flow_image",
+      "action_prompt": "Warm wide miniature garden sunset pull-back with NARA-7 waving happily beside Bilo, Zipp, Puki, and Noko.",
+      "vo_text": "Di Taman Saku, kerja sama kecil selalu melahirkan keajaiban besar. Sampai jumpa!",
+      "expected_raw_file": "01_raw_assets/OUTRO_FILM.png",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    },
+    "OUTRO_CTA": {
+      "block_id": "OUTRO_CTA",
+      "role": "cta_loop",
+      "timing_mode": "vo_driven",
+      "engine_route": "google_flow_image_plus_ffmpeg_motion",
+      "asset_type": "image",
+      "motion_preset": "zoom_in_slow",
+      "source_tag": "google_flow_image",
+      "action_prompt": "NARA-7 smiling warmly center-frame pointing toward a fresh wobbling dewdrop above.",
+      "vo_text": "Tunggu, di daun sebelah ternyata masih ada lagi—dan...",
+      "expected_raw_file": "01_raw_assets/OUTRO_CTA.png",
+      "assembled_files": {},
+      "audio_first_timing": {
+        "vo_file": null,
+        "exact_vo_ms": null,
+        "target_clip_ms": null
+      }
+    }
+  },
+  "outputs": [
+    {
+      "output_id": "ASSET_1_MASTER_FILM",
+      "label": "Master Episode Mini — Taman Saku: Misi Embun Pagi",
+      "aspect_ratio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "dead_air_strict": false,
+      "finishing_pipeline": "davinci_resolve_otio",
+      "export_path": "04_final_export/PRJ_001_ASSET1_master_16x9.mp4",
+      "sequence": [
+        "H1",
+        "BODY_01",
+        "BODY_02",
+        "BODY_03",
+        "BODY_04",
+        "OUTRO_FILM"
+      ],
+      "overlays": [],
+      "sound_off_friendly": false,
+      "seamless_loop": false
+    },
+    {
+      "output_id": "ASSET_2_SHORTS_H1",
+      "label": "Shorts Utama (Hook A — Kontras Embun Raksasa)",
+      "aspect_ratio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "dead_air_strict": true,
+      "finishing_pipeline": "capcut_staging",
+      "export_path": "04_final_export/PRJ_001_ASSET2_shorts_h1_9x16.mp4",
+      "sequence": [
+        "H1",
+        "BODY_01",
+        "BODY_02",
+        "BODY_03",
+        "BODY_04",
+        "OUTRO_CTA"
+      ],
+      "overlays": [],
+      "sound_off_friendly": true,
+      "seamless_loop": true
+    },
+    {
+      "output_id": "ASSET_3_SHORTS_H2",
+      "label": "Varian A/B #1 (Hook B — Pertanyaan NARA-7)",
+      "aspect_ratio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "dead_air_strict": true,
+      "finishing_pipeline": "capcut_staging",
+      "export_path": "04_final_export/PRJ_001_ASSET3_shorts_h2_9x16.mp4",
+      "sequence": [
+        "H2",
+        "BODY_01",
+        "BODY_02",
+        "BODY_03",
+        "BODY_04",
+        "OUTRO_CTA"
+      ],
+      "overlays": [],
+      "sound_off_friendly": true,
+      "seamless_loop": true
+    },
+    {
+      "output_id": "ASSET_4_SHORTS_H3",
+      "label": "Varian A/B #2 (Hook C — Klimaks Trampolin Daun)",
+      "aspect_ratio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "dead_air_strict": true,
+      "finishing_pipeline": "capcut_staging",
+      "export_path": "04_final_export/PRJ_001_ASSET4_shorts_h3_9x16.mp4",
+      "sequence": [
+        "H3",
+        "BODY_01",
+        "BODY_02",
+        "BODY_03",
+        "BODY_04",
+        "OUTRO_CTA"
+      ],
+      "overlays": [],
+      "sound_off_friendly": true,
+      "seamless_loop": true
+    },
+    {
+      "output_id": "ASSET_5_SILENT_LOOP",
+      "label": "Cutdown Sound-Off Comedy Loop (15–20 Detik)",
+      "aspect_ratio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "dead_air_strict": true,
+      "finishing_pipeline": "capcut_staging",
+      "export_path": "04_final_export/PRJ_001_ASSET5_silent_loop_9x16.mp4",
+      "sequence": [
+        "H3",
+        "BODY_02",
+        "BODY_03",
+        "BODY_04",
+        "OUTRO_CTA"
+      ],
+      "overlays": [],
+      "sound_off_friendly": true,
+      "seamless_loop": true
+    }
+  ],
+  "qc_reports": {}
+}
