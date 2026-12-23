@@ -46,10 +46,13 @@ dirujuknya (`server.py`, `server_dot_gateway.py`, `tests/`,
 
 ## Verifikasi
 
-CI (`.github/workflows/ci.yml`) memvalidasi struktur dan dokumen yang
-benar-benar ada: berkas standar wajib ada, semua JSON terparse, dan tidak
-ada pola rahasia yang terkomit. CI ini **bukan** bukti adanya server yang
-berjalan.
+CI **belum aktif** di repositori ini. Berkas workflow yang diusulkan
+(validasi struktur/dokumen: berkas standar wajib ada, semua JSON terparse,
+tidak ada pola rahasia terkomit) dilampirkan pada pull request
+standardisasi StrategyG dan perlu ditambahkan ke `.github/workflows/ci.yml`
+oleh pemilik dengan akses workflow. Validasi yang sama sudah dijalankan
+lokal terhadap isi repo dan lulus, tetapi itu **bukan** bukti adanya
+server yang berjalan.
 
 Lihat `SECURITY.md` untuk pelaporan kerentanan dan `CONTRIBUTING.md` untuk
 aturan kontribusi.

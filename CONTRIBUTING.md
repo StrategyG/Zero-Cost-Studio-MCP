@@ -17,8 +17,9 @@ apa pun.
    jangan merge/deploy tanpa persetujuan eksplisit pemilik.
 2. Jangan commit rahasia (`.env`, API key, token, password, private key),
    data pribadi, atau media/aset berhak cipta tanpa izin.
-3. Loloskan CI yang berlaku (`.github/workflows/ci.yml`): validasi
-   struktur/dokumen, parse JSON, dan pemindaian pola rahasia. Bila kode
+3. Loloskan validasi struktur/dokumen, parse JSON, dan pemindaian pola
+   rahasia (CI diusulkan pada pull request standardisasi StrategyG dan
+   belum aktif sampai berkas workflow ditambahkan pemilik). Bila kode
    server ditambahkan, CI wajib diperluas dengan tes nyata untuk kode itu
    — jangan mengarang tes untuk kode yang belum ada.
 4. Klaim status harus jujur dan terbukti dari isi repositori: bedakan
