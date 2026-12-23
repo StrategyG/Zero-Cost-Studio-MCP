@@ -1,0 +1,89 @@
+name: Zero-Cost Studio MCP CI — Structure & Document Validation
+
+# Repositori ini belum berisi kode server (hanya dokumen rancangan, contoh
+# konfigurasi, template, dan contoh data). CI ini memvalidasi struktur dan
+# dokumen yang benar-benar ada; ini bukan tes server dan bukan bukti
+# production-ready. Perluas dengan tes nyata bila kode ditambahkan.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Actions dipin ke SHA 40 karakter (sama dengan pin terverifikasi di
+# Verity BI CI): actions/checkout v4.2.2, actions/setup-python v5.3.0.
+
+jobs:
+  structure-validation:
+    name: Structure, JSON, and secret-pattern validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Validate structure, JSON files, and secret patterns
+        run: |
+          python - <<'PY'
+          import json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          failures = []
+
+          required = ["README.md", "SECURITY.md", "CONTRIBUTING.md",
+                      ".gitignore", ".github/workflows/ci.yml"]
+          for rel in required:
+              if not (root / rel).is_file():
+                  failures.append(f"missing required file: {rel}")
+          if (root / "gitignore").exists():
+              failures.append("stale file 'gitignore' (without dot) must not exist")
+
+          json_files = sorted(p for p in root.rglob("*.json")
+                              if ".git" not in p.parts)
+          if not json_files:
+              failures.append("no JSON files found to validate")
+          for path in json_files:
+              try:
+                  json.loads(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  failures.append(f"invalid JSON: {path}: {exc}")
+
+          gitignore = (root / ".gitignore").read_text(encoding="utf-8") \
+              if (root / ".gitignore").is_file() else ""
+          for pattern in [".env", "*.key", "*.pem", "credentials", "secret", "token"]:
+              if pattern not in gitignore:
+                  failures.append(f".gitignore missing secret pattern: {pattern}")
+
+          secret_re = re.compile(
+              r"sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}"
+              r"|-----BEGIN [A-Z ]*PRIVATE KEY-----")
+          for path in sorted(p for p in root.rglob("*")
+                             if p.is_file() and ".git" not in p.parts):
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              if secret_re.search(text):
+                  failures.append(f"secret pattern found in: {path}")
+
+          readme = (root / "README.md").read_text(encoding="utf-8") \
+              if (root / "README.md").is_file() else ""
+          for claim in ["Production-Hardened", "aman komersial, bebas"]:
+              if claim in readme:
+                  failures.append(f"README still contains overclaim: {claim}")
+
+          if failures:
+              print("FAIL:")
+              for item in failures:
+                  print(" -", item)
+              sys.exit(1)
+          print(f"PASS: {len(required)} required files, "
+                f"{len(json_files)} JSON files parsed, no secret patterns")
+          PY

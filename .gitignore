@@ -7,6 +7,18 @@ venv/
 .DS_Store
 *.log
 
+# Secrets — never commit credentials, tokens, or private keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*credentials*
+*secret*
+*token*
+id_rsa*
+id_ed25519*
+
 # Keep workspace folder structure but ignore generated project media & runtime ledgers
 workspace/*
 !workspace/.gitkeep
